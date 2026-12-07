@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>stZ80 MKII – Z80 FPGA Retro Computer</title>
+
+    <meta name="description"
+          content="stZ80 MKII is a Z80-based retro computer with Amstrad CPC compatibility, implemented using a Cyclone IV FPGA.">
+
+    <meta name="keywords"
+          content="stZ80 MKII, Z80, Amstrad CPC, FPGA, Cyclone IV, Verilog, retro computer">
+
+    <meta name="author" content="Sorin Strizu">
+
+    <link rel="canonical"
+          href="https://sorinstz.github.io/stZ80MKii/">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101820;
+            color: #e8edf2;
+            line-height: 1.7;
+        }
+
+        header {
+            text-align: center;
+            padding: 65px 20px;
+            background: #172b3a;
+            border-bottom: 3px solid #e6a23c;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        header p {
+            color: #b9c9d6;
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        h2 {
+            color: #e6a23c;
+            margin-top: 40px;
+        }
+
+        a {
+            color: #69baff;
+        }
+
+        .specs {
+            background: #1b2b38;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #e6a23c;
+            color: #101820;
+            padding: 12px 22px;
+            margin: 10px 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #172b3a;
+            color: #9aabb8;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>stZ80 MKII</h1>
+    <p>A real Z80. Amstrad CPC compatibility. Room for more.</p>
+
+    <a class="button"
+       href="https://github.com/sorinstz/stZ80MKii">
+       GitHub Repository
+    </a>
+</header>
+
+<main>
+
+    <h2>About the project</h2>
+
+    <p>
+        stZ80 MKII is a Z80-based retrocomputer platform built around
+        a real Z80 CPU and an Intel Cyclone IV FPGA.
+        Its primary goal is Amstrad CPC compatibility,
+        while keeping the architecture open to other
+        8-bit computer systems.
+    </p>
+
+    <h2>Hardware</h2>
+
+    <div class="specs">
+        <ul>
+            <li>Real Z80 CPU</li>
+            <li>Intel Cyclone IV FPGA – EP4CE6</li>
+            <li>YM2149F sound generator</li>
+            <li>Static RAM and flash ROM</li>
+            <li>VGA video output</li>
+            <li>PS/2 keyboard support</li>
+            <li>Joystick support</li>
+            <li>RTC support</li>
+        </ul>
+    </div>
+
+    <h2>FPGA development</h2>
+
+    <p>
+        The FPGA implements the Amstrad CPC-compatible
+        hardware components, video generation,
+        peripheral interfaces and additional functionality.
+        The project is developed in Verilog.
+    </p>
+
+    <h2>Project status</h2>
+
+    <p>
+        The platform is under active development.
+        CPC BASIC, keyboard input, video, sound and
+        several games are already working.
+    </p>
+
+    <h2>Documentation and source code</h2>
+
+    <p>
+        Schematics, hardware files, FPGA source code
+        and project documentation are available
+        in the GitHub repository.
+    </p>
+
+    <a class="button"
+       href="https://github.com/sorinstz/stZ80MKii">
+       Explore the project
+    </a>
+
+</main>
+
+<footer>
+    stZ80 MKII – Designed and developed by Sorin Strizu
+</footer>
+
+</body>
+</html>
