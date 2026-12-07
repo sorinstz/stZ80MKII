@@ -116,6 +116,21 @@ The hardware platform is the current focus of development.
 
 The FPGA implementation and Amstrad CPC compatibility work will be progressively published as the project develops.
 
+## Community Contributions
+
+Contributions are welcome!
+
+You are encouraged to work on any of the planned features, propose improvements, or introduce entirely new ideas and functionality.
+
+The roadmap is not a fixed specification or a limitation on what can be developed. New features, alternative implementations and creative extensions are welcome, provided they remain compatible with the stZ80 MKII hardware platform.
+
+If you have an idea or would like to contribute:
+- Open an issue to discuss a feature or proposal.
+- Share your implementation ideas and technical suggestions.
+- Submit pull requests for improvements and new functionality.
+
+The goal is to build an extensible Z80-based platform together, with Amstrad CPC compatibility as its primary focus and room for much more.
+
 ## License
 
 The hardware design is proprietary and distributed under its own license.
