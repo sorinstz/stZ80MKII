@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sorinstz.github.io/stZ80MKII/sitemap.xml
