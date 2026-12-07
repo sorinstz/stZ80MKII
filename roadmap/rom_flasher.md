@@ -1,67 +1,123 @@
-# ROM / Flasher from CF card
+# FPGA-Based ROM Flasher
 
-**Component:** FPGA / Z80  
+**Component:** FPGA / Z80 / ROM  
 **Status:** Proposed  
 **Priority:** TBD
 
-## 0. Scope
-  No need for external flash chip programmer. 
-
 ## 1. Overview
 
-Implement a recovery and firmware flashing mechanism using the existing CompactFlash interface.
+Implement a standalone ROM flashing mechanism using the FPGA's internal Block RAM (BRAM) and the real Z80 CPU.
 
-The bootloader will be stored in the FPGA's internal RAM and executed by the real Z80 CPU during system startup.
+The FPGA BRAM will contain both a minimal Z80 bootloader and the ROM images to be programmed into the physical ROM device.
 
-## 2. Activation
+No CompactFlash card or external storage device is required.
 
-A predefined combination of FPGA buttons must be pressed during power-on or system reset to activate the flasher.
+The bootloader will execute directly on the Z80 during the flashing process, using the FPGA-provided BRAM as its ROM source and the physical ROM device as the programming target.
 
-If the combination is not detected, the system follows its normal startup sequence.
+## 2. FPGA BRAM Organization
 
-## 3. Bootloader Execution
+The FPGA will provide 32 KB of BRAM, organized as follows:
 
-1. FPGA detects the activation combination.
-2. FPGA initializes the required bootloader execution environment.
-3. Z80 CPU executes the bootloader from FPGA internal RAM.
-4. Bootloader initializes the CompactFlash interface.
+| Z80 Address | Size | Content |
+|---|---:|---|
+| `0000h–1FFFh` | 8 KB | Minimal Z80 bootloader |
+| `2000h–5FFFh` | 16 KB | ROM image source window |
+| Remaining BRAM | 8 KB | Reserved / implementation-dependent |
 
-## 4. Firmware Selection
+The 16 KB source window will expose one ROM image at a time.
 
-The bootloader accesses the CF card and searches for supported firmware images.
+The FPGA will initially provide the CPC OS image through this window. After the first image has been programmed, the FPGA will switch the window to expose the BASIC image.
 
-The selection mechanism and file format are to be defined.
+## 3. Activation and Bootloader Execution
 
-## 5. Flashing Procedure
+A predefined combination of FPGA buttons must be detected during system startup or reset.
 
-The bootloader loads the selected image and programs the target flash memory.
+When the combination is detected:
 
-The implementation must include appropriate erase, programming and verification procedures.
+1. The FPGA selects the ROM flasher operating mode.
+2. The FPGA maps its internal BRAM into the Z80 address space.
+3. The bootloader is exposed at `0000h`.
+4. The CPC OS image is exposed at `2000h–5FFFh`.
+5. The Z80 executes the bootloader.
+
+If the activation combination is not detected, the system follows its normal startup sequence.
+
+## 4. ROM Programming Procedure
+
+The ROM programming process is performed by the Z80 bootloader, using the FPGA BRAM as the source of the ROM data.
+
+### Stage 1 – CPC OS
+
+1. The bootloader reads the first 16 KB image from the FPGA BRAM window at `2000h–5FFFh`.
+2. The FPGA provides access to the physical ROM programming interface.
+3. The bootloader copies the image into the physical ROM device.
+4. The programmed data is verified.
+
+### Stage 2 – BASIC
+
+1. After successful programming of the first image, the FPGA switches the BRAM source window to expose the BASIC image.
+2. The Z80 bootloader reads the second 16 KB image from the same `2000h–5FFFh` address window.
+3. The bootloader copies the image into the appropriate physical ROM address range.
+4. The programmed data is verified.
+
+### Stage 3 – Completion
+
+After both images have been successfully programmed:
+
+1. The FPGA exits ROM flasher mode.
+2. The system restores its normal memory and ROM mapping.
+3. The system can be restarted using the newly programmed ROM contents.
+
+## 5. Hardware and FPGA Requirements
+
+- 32 KB of FPGA internal BRAM for the bootloader and ROM images.
+- A dedicated 16 KB BRAM source window in the Z80 address space.
+- FPGA-controlled switching between the CPC OS and BASIC images.
+- FPGA-controlled access to the physical ROM programming interface.
+- Appropriate Z80 bus and memory mapping control.
+- Support for the physical ROM device's erase and programming requirements.
 
 ## 6. Error Handling and Recovery
 
-- CF card not detected.
-- Invalid or unsupported firmware image.
-- Flash programming failure.
-- Interrupted flashing operation.
+The implementation should account for:
 
-The system must provide a recovery path that does not depend on the firmware being updated.
+- Invalid or missing ROM image data.
+- ROM erase or programming failure.
+- Data verification failure.
+- Interrupted programming operations.
+- Failure to complete either programming stage.
+
+The bootloader should provide a clear indication of programming status and errors.
+
+The original bootloader in FPGA BRAM must remain available independently of the physical ROM contents.
 
 ## 7. Open Technical Questions
 
-- How will the FPGA provide the bootloader to the Z80?
-- How will memory and bus ownership be handled?
-- What is the maximum bootloader size?
-- Which flash devices will be supported?
-- How will firmware images be identified and validated?
-- How will interrupted updates be recovered?
+- Exact physical ROM programming interface and control signals.
+- FPGA control of the physical ROM address and data lines.
+- Required ROM erase/programming algorithms and timings.
+- Exact destination offsets for CPC OS and BASIC.
+- BRAM initialization and ROM image generation workflow.
+- Data verification strategy.
+- User feedback during programming.
+- Recovery behavior after power loss.
 
 ## 8. Acceptance Criteria
 
-- [ ] Bootloader activation through FPGA buttons.
-- [ ] Successful execution from FPGA internal RAM.
-- [ ] CF card initialization.
-- [ ] Firmware image detection and loading.
-- [ ] Flash programming and verification.
-- [ ] Normal startup remains unaffected.
+- [ ] Activation through the predefined FPGA button combination.
+- [ ] Successful execution of the bootloader by the real Z80.
+- [ ] CPC OS image exposed through the 16 KB BRAM window.
+- [ ] Successful programming and verification of the CPC OS.
+- [ ] BASIC image exposed through the same BRAM window.
+- [ ] Successful programming and verification of BASIC.
+- [ ] Correct restoration of normal system memory and ROM mapping.
+- [ ] Normal startup unaffected when the flasher is not activated.
 - [ ] Recovery mechanism tested.
+
+## 9. Design Principle
+
+The ROM flasher is a standalone FPGA-based facility.
+
+All required bootloader code and ROM images are stored in FPGA internal BRAM. No CompactFlash card or external storage is required.
+
+The real Z80 executes the programming software, while the FPGA provides the ROM images and controls the hardware interface required to program the physical ROM device.
