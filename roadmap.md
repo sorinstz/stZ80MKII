@@ -6,14 +6,8 @@ The roadmap is indicative and subject to change as development progresses.
 
 ## Planned Features
 
-- [ ] **ROM Flasher from CF Card**
-  - Detect a predefined FPGA button combination during startup.
-  - Load and execute a Z80 bootloader from FPGA internal RAM.
-  - Initialize the CompactFlash interface.
-  - Load firmware images from the CF card.
-  - Flash supported firmware to the appropriate memory device.
-  - Provide error handling and recovery mechanisms.
-
+- [ ] **FPGA-Based ROM Flasher**
+ 
 ### Future Possibilities
 
 - [ ] ZX Spectrum compatibility.
