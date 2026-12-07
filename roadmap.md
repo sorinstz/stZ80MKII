@@ -8,7 +8,7 @@ The roadmap is indicative and subject to change as development progresses.
 
 ### FPGA / System
 
-- [ ] **CF Card Bootloader / Flasher**
+- [ ] **ROM Flasher from CF Card**
   - Detect a predefined FPGA button combination during startup.
   - Load and execute a Z80 bootloader from FPGA internal RAM.
   - Initialize the CompactFlash interface.
