@@ -110,6 +110,16 @@
         h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
         h3 { font-size: 1.2rem; }
         .lead { max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+        .build-callout {
+            margin-top: 1.5rem;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            background: var(--surface);
+        }
+        .build-callout strong { display: block; margin-bottom: .35rem; color: var(--accent); }
+        .build-callout p { margin: 0; color: var(--muted); }
         .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
         .button {
             display: inline-block;
@@ -220,6 +230,10 @@
                         un processeur Z80 physique, une logique auxiliaire basée sur FPGA et des connexions modernes
                         pour retrouver l’expérience classique du CPC.
                     </p>
+                    <aside class="build-callout" aria-label="Informations sur la fabrication et le coût">
+                        <strong>Construisez-le sans frais de licence : une solution CPC beaucoup plus abordable.</strong>
+                        <p>Les Gerbers, la nomenclature (BOM) et les informations de fabrication publiés permettent à chacun de fabriquer et d’assembler une carte inchangée. La conception matérielle est propriétaire et ne peut pas être modifiée. La fabrication du PCB et les composants restent à votre charge ; c’est une solution d’autoconstruction conçue pour être beaucoup plus abordable que l’achat d’un CPC d’origine.</p>
+                    </aside>
                     <div class="actions">
                         <a class="button" href="#cpc">Découvrir la compatibilité CPC</a>
                         <a class="button secondary" href="https://github.com/sorinstz/stZ80MKii">Explorer sur GitHub</a>
@@ -271,9 +285,10 @@
                 <ul class="feature-list">
                     <li><strong>Processeur et logique</strong> &mdash; Zilog Z80 et FPGA Intel Cyclone IV</li>
                     <li><strong>Mémoire</strong> &mdash; 512 Kio de SRAM et 512 Kio de mémoire flash parallèle, avec adressage par banques</li>
-                    <li><strong>Affichage et son</strong> &mdash; Sortie VGA et générateur sonore YM2149F</li>
+                    <li><strong>Affichage et son</strong> &mdash; Sortie VGA avec effets de scanlines et générateur sonore YM2149F</li>
                     <li><strong>Stockage et entrées</strong> &mdash; CompactFlash, clavier PS/2 et joystick</li>
                     <li><strong>Connectivité</strong> &mdash; Port série USB, I2C, horloge temps réel (RTC) et connecteur d’extension de type CPC</li>
+                    <li><strong>Compatibilité du boîtier</strong> &mdash; se loge dans un boîtier Mini-ITX standard</li>
                 </ul>
             </div>
         </section>
@@ -406,7 +421,7 @@
                     </div>
                     <div>
                         <h3>Explorer le projet</h3>
-                        <p>Retrouvez la documentation matérielle et les actualités du projet dans le dépôt. La conception matérielle est propriétaire ; le projet FPGA devrait être publié séparément.</p>
+                        <p>Retrouvez la documentation matérielle et les actualités du projet dans le dépôt. Le matériel propriétaire peut être fabriqué sans frais de licence à partir des fichiers publiés, mais sa conception ne peut pas être modifiée. La fabrication du PCB et les composants restent à votre charge. Le projet FPGA devrait être publié séparément.</p>
                     </div>
                 </div>
                 <div class="actions">
