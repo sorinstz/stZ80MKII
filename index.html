@@ -1,166 +1,397 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>stZ80 MKII – Z80 FPGA Retro Computer</title>
-
-    <meta name="description"
-          content="stZ80 MKII is a Z80-based retro computer with Amstrad CPC compatibility, implemented using a Cyclone IV FPGA.">
-
-    <meta name="keywords"
-          content="stZ80 MKII, Z80, Amstrad CPC, FPGA, Cyclone IV, Verilog, retro computer">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>stZ80 MKII | Amstrad CPC-Compatible Retro Computer</title>
+    <meta name="description" content="Explore stZ80 MKII: an Amstrad CPC-compatible retro computer for CPC games, with a real Z80, FPGA hardware, VGA, CompactFlash and expansion.">
     <meta name="author" content="Sorin Strizu">
-
-    <link rel="canonical"
-          href="https://sorinstz.github.io/stZ80MKii/">
-
+    <link rel="canonical" href="https://sorinstz.github.io/stZ80MKii/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="stZ80 MKII | Amstrad CPC-Compatible Retro Computer">
+    <meta property="og:description" content="A modern take on the Amstrad CPC, built around a real Z80 CPU and FPGA-based hardware.">
+    <meta property="og:url" content="https://sorinstz.github.io/stZ80MKii/">
+    <meta name="twitter:card" content="summary">
     <style>
+        :root {
+            color-scheme: dark;
+            --bg: #101520;
+            --surface: #192230;
+            --surface-light: #202c3b;
+            --text: #f3f5f8;
+            --muted: #bec9d5;
+            --accent: #ffce70;
+            --line: #39495b;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101820;
-            color: #e8edf2;
-            line-height: 1.7;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            line-height: 1.65;
         }
-
-        header {
-            text-align: center;
-            padding: 65px 20px;
-            background: #172b3a;
-            border-bottom: 3px solid #e6a23c;
+        a { color: #aedbff; }
+        a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .skip-link {
+            position: absolute;
+            z-index: 10;
+            top: -5rem;
+            left: 1rem;
+            padding: .5rem 1rem;
+            background: var(--accent);
+            color: #17202b;
         }
-
-        header h1 {
-            font-size: 42px;
-            margin: 0;
-            color: #ffffff;
+        .skip-link:focus { top: 1rem; }
+        .wrap { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
+        .colour-bar {
+            height: 6px;
+            background: linear-gradient(90deg, #f17e73 0 33.33%, #85cda9 33.33% 66.67%, #81b9ed 66.67% 100%);
         }
-
-        header p {
-            color: #b9c9d6;
-            font-size: 18px;
+        .site-header { border-bottom: 1px solid var(--line); }
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
         }
-
-        main {
-            max-width: 900px;
-            margin: auto;
-            padding: 30px 20px;
+        .brand { color: var(--text); font-weight: 800; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+        nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+        nav a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; }
+        nav a:hover { color: var(--text); }
+        .hero {
+            background: radial-gradient(ellipse at 80% 10%, #27384a, transparent 55%);
+            padding: clamp(4rem, 8vw, 7rem) 0;
         }
-
-        h2 {
-            color: #e6a23c;
-            margin-top: 40px;
+        .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+        .eyebrow {
+            color: var(--accent);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
         }
-
-        a {
-            color: #69baff;
-        }
-
-        .specs {
-            background: #1b2b38;
-            padding: 20px;
-            border-radius: 8px;
-        }
-
+        h1, h2, h3, p { margin-top: 0; }
+        h1, h2, h3 { line-height: 1.15; }
+        h1 { margin-bottom: 1.25rem; font-size: clamp(2.8rem, 6vw, 5rem); letter-spacing: -.045em; }
+        h1 span { color: var(--accent); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
+        h3 { font-size: 1.2rem; }
+        .lead { max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+        .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
         .button {
             display: inline-block;
-            background: #e6a23c;
-            color: #101820;
-            padding: 12px 22px;
-            margin: 10px 5px;
-            text-decoration: none;
-            font-weight: bold;
+            border: 1px solid var(--accent);
             border-radius: 5px;
+            padding: .75rem 1.15rem;
+            background: var(--accent);
+            color: #17202b;
+            font-weight: 750;
+            text-decoration: none;
         }
-
-        footer {
+        .button.secondary { background: transparent; color: var(--text); border-color: #718499; }
+        .button:hover { filter: brightness(1.1); }
+        section { padding: clamp(4rem, 7vw, 6rem) 0; }
+        .section-alt { background: #151d29; border-block: 1px solid var(--line); }
+        .section-intro { max-width: 720px; margin-bottom: 2.5rem; color: var(--muted); }
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .card { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+        .card h3 { margin-bottom: .65rem; }
+        .card p { margin-bottom: 0; color: var(--muted); }
+        .card-number { display: block; margin-bottom: 1.2rem; color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .08em; }
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .feature-list { margin: 0; padding: 0; list-style: none; }
+        .feature-list li { padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+        .feature-list strong { color: var(--text); }
+        .note { margin-top: 1.5rem; color: var(--muted); font-size: .95rem; }
+        figure { margin: 0; }
+        .placeholder {
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: .5rem;
+            padding: 2rem;
+            border: 1px dashed #8294a8;
+            border-radius: 8px;
+            background: repeating-linear-gradient(135deg, #1d2b3a, #1d2b3a 12px, #202f40 12px, #202f40 24px);
+            color: var(--muted);
             text-align: center;
-            padding: 25px;
-            background: #172b3a;
-            color: #9aabb8;
-            margin-top: 50px;
+        }
+        .hero .placeholder { min-height: 340px; }
+        .placeholder-label { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .placeholder strong { color: var(--text); font-size: 1.2rem; }
+        figcaption { margin-top: .8rem; color: var(--muted); font-size: .9rem; }
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .status {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--surface-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+        .status h3 { margin-bottom: .6rem; }
+        .status p { margin-bottom: 0; color: var(--muted); }
+        footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+        footer p { margin-bottom: .5rem; }
+        @media (max-width: 800px) {
+            .hero-grid, .split { grid-template-columns: 1fr; gap: 2.5rem; }
+            .cards { grid-template-columns: 1fr; }
+            .hero .placeholder { min-height: 260px; }
+        }
+        @media (max-width: 560px) {
+            .wrap { width: min(100% - 2rem, 1120px); }
+            .nav { align-items: flex-start; flex-direction: column; padding: 1rem 0; }
+            nav { gap: .5rem 1rem; }
+            .gallery, .status { grid-template-columns: 1fr; }
+            .status { padding: 1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
         }
     </style>
 </head>
-
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="colour-bar" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="wrap nav">
+            <a class="brand" href="#top">stZ80 MKII</a>
+            <nav aria-label="Main navigation">
+                <a href="#story">Our story</a>
+                <a href="#hardware">Hardware</a>
+                <a href="#cpc">CPC compatibility</a>
+                <a href="#games">Games</a>
+                <a href="#expansion">Expansion</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#status">Project status</a>
+                <a href="https://github.com/sorinstz/stZ80MKii">GitHub</a>
+            </nav>
+        </div>
+    </header>
 
-<header>
-    <h1>stZ80 MKII</h1>
-    <p>A real Z80. Amstrad CPC compatibility. Room for more.</p>
+    <main id="main">
+        <div class="hero" id="top">
+            <div class="wrap hero-grid">
+                <div>
+                    <p class="eyebrow">A modern 8-bit computer project</p>
+                    <h1>Amstrad CPC spirit. <span>Real Z80 hardware.</span></h1>
+                    <p class="lead">
+                        stZ80 MKII is an Amstrad CPC-compatible PC built for retro computing:
+                        a physical Z80 processor, FPGA-based support hardware, and modern connections
+                        for exploring the classic CPC experience.
+                    </p>
+                    <div class="actions">
+                        <a class="button" href="#cpc">Discover CPC compatibility</a>
+                        <a class="button secondary" href="https://github.com/sorinstz/stZ80MKii">Explore on GitHub</a>
+                    </div>
+                </div>
+                <figure>
+                    <div class="placeholder">
+                        <span class="placeholder-label">Image placeholder</span>
+                        <strong>The complete stZ80 MKII setup</strong>
+                        <span>Suggested: the board connected to a VGA monitor showing CPC BASIC.</span>
+                    </div>
+                    <figcaption>A future photograph of the retro computer running.</figcaption>
+                </figure>
+            </div>
+        </div>
 
-    <a class="button"
-       href="https://github.com/sorinstz/stZ80MKii">
-       GitHub Repository
-    </a>
-</header>
+        <section class="section-alt" id="story">
+            <div class="wrap split">
+                <div>
+                    <p class="eyebrow">Why stZ80 MKII?</p>
+                    <h2>Keep the experience alive. Help preserve the originals.</h2>
+                </div>
+                <div>
+                    <p class="lead">
+                        The Amstrad CPC is more than a computer: for many, it was a first
+                        game, a first program, or a first glimpse into how computers work.
+                    </p>
+                    <p>
+                        Original CPC machines are decades old, and finding one in good condition
+                        or replacing ageing parts can be difficult. Regular use can add wear to
+                        valuable vintage hardware. stZ80 MKII offers another way to enjoy CPC
+                        software while giving an original machine a rest.
+                    </p>
+                    <p>
+                        It is also for those who never owned a CPC and want to discover the
+                        experience for themselves. A real Z80 executes the software, while the
+                        FPGA recreates key supporting hardware. The goal is to bring the feel
+                        of 8-bit computing to a new generation, not to claim a perfect replica
+                        or replace the original.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-<main>
+        <section id="hardware">
+            <div class="wrap split">
+                <div>
+                    <p class="eyebrow">Under the hood</p>
+                    <h2>A real Z80 at the heart of it all</h2>
+                    <p class="lead">The FPGA provides memory mapping, CPC-style logic and peripherals while a physical Z80 executes the software.</p>
+                    <p class="note">The board is also a platform for experimentation. Other Z80 systems, such as the ZX Spectrum, are possible future targets and require their own FPGA logic and firmware.</p>
+                </div>
+                <ul class="feature-list">
+                    <li><strong>Processor &amp; logic</strong> &mdash; Zilog Z80 and Intel Cyclone IV FPGA</li>
+                    <li><strong>Memory</strong> &mdash; 512 KiB SRAM and 512 KiB parallel flash, with banked addressing</li>
+                    <li><strong>Display &amp; sound</strong> &mdash; VGA output and YM2149F sound generator</li>
+                    <li><strong>Storage &amp; input</strong> &mdash; CompactFlash, PS/2 keyboard and joystick</li>
+                    <li><strong>Connectivity</strong> &mdash; USB serial, I2C, RTC and CPC-style expansion connector</li>
+                </ul>
+            </div>
+        </section>
 
-    <h2>About the project</h2>
+        <section id="cpc">
+            <div class="wrap">
+                <p class="eyebrow">The CPC experience</p>
+                <h2>Built with Amstrad CPC compatibility in mind</h2>
+                <p class="section-intro">
+                    Inspired by the Amstrad CPC 464 and CPC 6128, stZ80 MKII combines a
+                    real Z80 CPU with FPGA logic that recreates key parts of the CPC hardware.
+                    It is a hardware-oriented retro computer, not simply a software emulator.
+                </p>
+                <div class="cards">
+                    <article class="card">
+                        <span class="card-number">01 / DISPLAY</span>
+                        <h3>CPC graphics on VGA</h3>
+                        <p>CPC screen modes 0, 1 and 2, programmable colours and display timing, presented on a VGA monitor.</p>
+                    </article>
+                    <article class="card">
+                        <span class="card-number">02 / SOUND &amp; INPUT</span>
+                        <h3>Familiar 8-bit interaction</h3>
+                        <p>A physical YM2149F sound chip, a PS/2 keyboard mapped to the CPC keyboard matrix, and joystick support.</p>
+                    </article>
+                    <article class="card">
+                        <span class="card-number">03 / SOFTWARE</span>
+                        <h3>Classic software, modern storage</h3>
+                        <p>CPC BASIC and games are part of the project experience. CompactFlash-backed floppy emulation supports standard DSK images.</p>
+                    </article>
+                </div>
+                <p class="note">Compatibility is a work in progress, not a guarantee that every CPC program or peripheral works. CP/M and SymbOS have been reported working; timing-sensitive software and some disk features still need validation.</p>
+            </div>
+        </section>
 
-    <p>
-        stZ80 MKII is a Z80-based retrocomputer platform built around
-        a real Z80 CPU and an Intel Cyclone IV FPGA.
-        Its primary goal is Amstrad CPC compatibility,
-        while keeping the architecture open to other
-        8-bit computer systems.
-    </p>
+        <section class="section-alt" id="games">
+            <div class="wrap split">
+                <div>
+                    <p class="eyebrow">Play on real Z80 hardware</p>
+                    <h2>Amstrad CPC games, back in action</h2>
+                    <p class="lead">
+                        Several CPC games have been reported working on stZ80 MKII. Enjoy the
+                        colours, sound and gameplay of an 8-bit computer with a physical Z80
+                        doing the work.
+                    </p>
+                    <ul class="feature-list">
+                        <li><strong>See</strong> &mdash; CPC graphics on a VGA monitor.</li>
+                        <li><strong>Listen</strong> &mdash; three-channel sound from the YM2149F.</li>
+                        <li><strong>Play</strong> &mdash; use a PS/2 keyboard or a supported joystick.</li>
+                        <li><strong>Load</strong> &mdash; floppy emulation uses supported standard DSK images on CompactFlash.</li>
+                    </ul>
+                    <p class="note">Not every game has been tested. Compatibility varies, especially for timing-sensitive or protected software; tape and Extended DSK images are not supported.</p>
+                </div>
+                <figure>
+                    <div class="placeholder">
+                        <span class="placeholder-label">Image placeholder</span>
+                        <strong>A CPC game running</strong>
+                        <span>Suggested: a photograph of a tested game on the VGA monitor, with the stZ80 MKII board or joystick in view.</span>
+                    </div>
+                    <figcaption>Show a game actually running on stZ80 MKII; include its name and test details when available.</figcaption>
+                </figure>
+            </div>
+        </section>
 
-    <h2>Hardware</h2>
+        <section id="expansion">
+            <div class="wrap split">
+                <figure>
+                    <div class="placeholder">
+                        <span class="placeholder-label">Image placeholder</span>
+                        <strong>Expansion and connections</strong>
+                        <span>Suggested: a close-up of the 50-pin expansion header, or a tested expansion connected to the board.</span>
+                    </div>
+                    <figcaption>Show the expansion connector and any hardware tested with the project.</figcaption>
+                </figure>
+                <div>
+                    <p class="eyebrow">Room to experiment</p>
+                    <h2>Expand your retro computer</h2>
+                    <p class="lead">
+                        stZ80 MKII includes a 50-pin CPC-style expansion connector that exposes
+                        the Z80 bus and control signals for hardware experimentation.
+                    </p>
+                    <p>
+                        Develop an interface, explore an expansion design, or connect other
+                        compatible I2C devices through the available I2C bus. The programmable
+                        FPGA also leaves room for new interfaces and functionality.
+                    </p>
+                    <p class="note">The connector is CPC-style, not a guarantee of compatibility with original CPC expansions. Check the pinout, electrical requirements and FPGA support for each device before connecting it; specific backplanes and peripherals still need validation.</p>
+                </div>
+            </div>
+        </section>
 
-    <div class="specs">
-        <ul>
-            <li>Real Z80 CPU</li>
-            <li>Intel Cyclone IV FPGA – EP4CE6</li>
-            <li>YM2149F sound generator</li>
-            <li>Static RAM and flash ROM</li>
-            <li>VGA video output</li>
-            <li>PS/2 keyboard support</li>
-            <li>Joystick support</li>
-            <li>RTC support</li>
-        </ul>
-    </div>
+        <section id="gallery">
+            <div class="wrap">
+                <p class="eyebrow">See the project</p>
+                <h2>A closer look</h2>
+                <p class="section-intro">Photographs and screenshots are coming. These placeholders suggest what to show when images are ready.</p>
+                <div class="gallery">
+                    <figure>
+                        <div class="placeholder">
+                            <span class="placeholder-label">Image placeholder</span>
+                            <strong>The board</strong>
+                            <span>Suggested: a clear overhead photo showing the Z80, FPGA, sound chip and connectors.</span>
+                        </div>
+                        <figcaption>stZ80 MKII hardware and its main components.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="placeholder">
+                            <span class="placeholder-label">Image placeholder</span>
+                            <strong>CPC BASIC in action</strong>
+                            <span>Suggested: the CPC BASIC screen or a short program running on a VGA monitor.</span>
+                        </div>
+                        <figcaption>The Amstrad CPC-compatible BASIC environment on a modern display.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
 
-    <h2>FPGA development</h2>
+        <section class="section-alt" id="status">
+            <div class="wrap">
+                <p class="eyebrow">Work in progress</p>
+                <h2>Follow the build</h2>
+                <p class="section-intro">
+                    stZ80 MKII is an ongoing retro computer project. CPC BASIC, video, sound,
+                    keyboard input and several games have been reported working, while compatibility
+                    and hardware testing continue.
+                </p>
+                <div class="status">
+                    <div>
+                        <h3>What still needs work</h3>
+                        <p>Cassette and tape images are not supported. Extended DSK images are not supported, and some disk, expansion and timing-sensitive behaviour remains to be verified.</p>
+                    </div>
+                    <div>
+                        <h3>Explore the project</h3>
+                        <p>Find hardware documentation and project updates in the repository. The hardware design is proprietary; the FPGA project is planned for separate publication.</p>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a class="button" href="https://github.com/sorinstz/stZ80MKii">Visit the GitHub repository</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <p>
-        The FPGA implements the Amstrad CPC-compatible
-        hardware components, video generation,
-        peripheral interfaces and additional functionality.
-        The project is developed in Verilog.
-    </p>
-
-    <h2>Project status</h2>
-
-    <p>
-        The platform is under active development.
-        CPC BASIC, keyboard input, video, sound and
-        several games are already working.
-    </p>
-
-    <h2>Documentation and source code</h2>
-
-    <p>
-        Schematics, hardware files, FPGA source code
-        and project documentation are available
-        in the GitHub repository.
-    </p>
-
-    <a class="button"
-       href="https://github.com/sorinstz/stZ80MKii">
-       Explore the project
-    </a>
-
-</main>
-
-<footer>
-    stZ80 MKII – Designed and developed by Sorin Strizu
-</footer>
-
+    <footer>
+        <div class="wrap">
+            <p><strong>stZ80 MKII</strong> &mdash; designed and developed by Sorin Strizu.</p>
+            <p>An independent project inspired by the Amstrad CPC. Amstrad is a trademark of its respective owner.</p>
+        </div>
+    </footer>
 </body>
 </html>
