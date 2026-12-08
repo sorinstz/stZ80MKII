@@ -7,6 +7,9 @@
     <meta name="description" content="Explore stZ80 MKII, an FPGA retro computer with a real Zilog Z80, designed for Amstrad CPC compatibility.">
     <meta name="author" content="Sorin Strizu">
     <link rel="canonical" href="https://sorinstz.github.io/stZ80MKii/">
+    <link rel="alternate" hreflang="en" href="https://sorinstz.github.io/stZ80MKii/">
+    <link rel="alternate" hreflang="fr" href="https://sorinstz.github.io/stZ80MKii/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://sorinstz.github.io/stZ80MKii/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="stZ80 MKII">
     <meta property="og:title" content="stZ80 MKII | Amstrad CPC-Compatible Retro Computer">
@@ -73,6 +76,18 @@
             gap: 1.25rem;
         }
         .brand { color: var(--text); font-weight: 800; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+        .brand-group { display: flex; align-items: center; gap: 1rem; }
+        .language-switch {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: .35rem .7rem;
+            color: var(--text);
+            font-size: .8rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .language-switch:hover { border-color: var(--accent); color: var(--accent); }
         nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
         nav a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; }
         nav a:hover { color: var(--text); }
@@ -176,7 +191,10 @@
     <div class="colour-bar" aria-hidden="true"></div>
     <header class="site-header">
         <div class="wrap nav">
-            <a class="brand" href="#top">stZ80 MKII</a>
+            <div class="brand-group">
+                <a class="brand" href="#top">stZ80 MKII</a>
+                <a class="language-switch" lang="fr" hreflang="fr" href="fr/">Français</a>
+            </div>
             <nav aria-label="Main navigation">
                 <a href="#story">Our story</a>
                 <a href="#hardware">Hardware</a>
