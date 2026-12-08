@@ -26,6 +26,18 @@ The hardware design is proprietary and fixed: the release files may not be used 
 
 See [`hardware/`](hardware/) for available documentation and manufacturing files.
 
+### Board Photos
+
+| Board top side | Board bottom side |
+|:---:|:---:|
+| *Photo placeholder — replace with a top-side board image* | *Photo placeholder — replace with a bottom-side board image* |
+
+### System Architecture
+
+The diagram below provides a functional overview of the stZ80 MKII hardware architecture, including the processor, FPGA, memory, peripherals, audio and power connections. It is a block diagram, not an electrical schematic.
+
+![stZ80 MKII system architecture](assets/stZ80MKII_system_architecture.svg)
+
 ## FPGA Project
 
 The FPGA implementation provides the programmable logic that supports the platform and its Amstrad CPC compatibility.
