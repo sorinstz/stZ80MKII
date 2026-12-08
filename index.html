@@ -110,6 +110,16 @@
         h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
         h3 { font-size: 1.2rem; }
         .lead { max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+        .build-callout {
+            margin-top: 1.5rem;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            background: var(--surface);
+        }
+        .build-callout strong { display: block; margin-bottom: .35rem; color: var(--accent); }
+        .build-callout p { margin: 0; color: var(--muted); }
         .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
         .button {
             display: inline-block;
@@ -220,6 +230,10 @@
                         a physical Z80 processor, FPGA-based support hardware, and modern connections
                         for exploring the classic CPC experience.
                     </p>
+                    <aside class="build-callout" aria-label="Build and cost information">
+                        <strong>Build it yourself—no license fee, and a more affordable CPC option.</strong>
+                        <p>The released Gerbers, BOM and build information let anyone fabricate and assemble an unchanged board. The hardware design is proprietary and cannot be modified. PCB fabrication and component costs apply; it is designed as a significantly more affordable self-build alternative to original CPC hardware.</p>
+                    </aside>
                     <div class="actions">
                         <a class="button" href="#cpc">Discover CPC compatibility</a>
                         <a class="button secondary" href="https://github.com/sorinstz/stZ80MKii">Explore on GitHub</a>
@@ -271,9 +285,10 @@
                 <ul class="feature-list">
                     <li><strong>Processor &amp; logic</strong> &mdash; Zilog Z80 and Intel Cyclone IV FPGA</li>
                     <li><strong>Memory</strong> &mdash; 512 KiB SRAM and 512 KiB parallel flash, with banked addressing</li>
-                    <li><strong>Display &amp; sound</strong> &mdash; VGA output and YM2149F sound generator</li>
+                    <li><strong>Display &amp; sound</strong> &mdash; VGA output with scanline effects and YM2149F sound generator</li>
                     <li><strong>Storage &amp; input</strong> &mdash; CompactFlash, PS/2 keyboard and joystick</li>
                     <li><strong>Connectivity</strong> &mdash; USB serial, I2C, RTC and CPC-style expansion connector</li>
+                    <li><strong>Case compatibility</strong> &mdash; fits inside a standard Mini-ITX case</li>
                 </ul>
             </div>
         </section>
@@ -406,7 +421,7 @@
                     </div>
                     <div>
                         <h3>Explore the project</h3>
-                        <p>Find hardware documentation and project updates in the repository. The hardware design is proprietary; the FPGA project is planned for separate publication.</p>
+                        <p>Find hardware documentation and project updates in the repository. The proprietary hardware may be built unchanged from the released files without a hardware license fee, but its design cannot be modified. PCB fabrication and component costs apply. The FPGA project is planned for separate publication.</p>
                     </div>
                 </div>
                 <div class="actions">
