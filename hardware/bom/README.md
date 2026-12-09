@@ -20,6 +20,17 @@ Always ensure that the selected BOM matches the corresponding PCB hardware revis
 - Pay particular attention to voltage ratings and logic-level compatibility.
 - Consult the corresponding schematics and hardware documentation during assembly.
 
+### U2 Flash memory (v1.1)
+
+For a socketed U2 build, source the `SST39SF040` in PLCC-32 as listed in the main BOM. The original `SST39SF040-70-4C-PHE` in DIP-32 can plug directly into the motherboard socket if you find old stock. The motherboard U2 footprint uses 0.600-inch (15.24 mm) DIP-32 row spacing.
+
+For the PLCC-32 Flash, choose one of these adapter options:
+
+- Buy the assembled Aries `32-653000-10` PLCC-32 to DIP-32 adapter (DigiKey `A721-ND`). It includes a PLCC socket.
+- For a bare PCB fabricated by JLCPCB, one suggested design is the PLCC-32-to-DIP-32 adapter in [Adapter boards for PLCC sockets](https://github.com/lowvoltage/Adapter-PLCC-to-DIP). Dimitar Kovachev designed the KiCad schematic and PCB layout. Fit the Adam Tech `PLCC-32-AT` through-hole socket (Mouser `737-PLCC-32-AT`) and DIP-32 pins. Use an adapter layout that matches the exact through-hole socket footprint.
+
+Both options are listed in [sockets.csv](sockets.csv). Verify that the adapter preserves all SST39SF040 pin assignments, including `A18` on pin 1, before plugging it into U2.
+
 ### CompactFlash adapter (v1.1)
 
 The 40-pin CF-to-IDE adapter listed in [aliexpress.csv](aliexpress.csv) requires a power connection for the CF card. The v1.1 motherboard routes `VCC` to **P1 pin 20**. The adapter has a plastic key plug at that position.
@@ -30,7 +41,7 @@ The 40-pin CF-to-IDE adapter listed in [aliexpress.csv](aliexpress.csv) requires
 
 ### FPGA development board UART (v1.1)
 
-Remove the two resistors in the FPGA development board's onboard UART paths, `UART_RX` and `UART_TX`, as those are used for Z80 Address lines A0,A1. Identify the resistors by signal on the actual module revision before removing them. The motherboard serial nets are `RDIN` and `TDOUT`.
+On the FPGA development board, the onboard FTDI bridge is connected through two resistors to FPGA I/O also exposed on the module header. The stZ80 MKII uses those header pins for Z80 address lines `FA0` and `FA1`. Remove the two resistors in the module's `UART_RX` and `UART_TX` paths to disconnect the onboard FTDI bridge from these address lines. Identify the resistors by tracing the connections on the actual module revision before removing them. The motherboard FT232RL uses the separate `RDIN` and `TDOUT` nets.
 
 ---
 
