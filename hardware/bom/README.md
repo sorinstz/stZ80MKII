@@ -30,7 +30,7 @@ The 40-pin CF-to-IDE adapter listed in [aliexpress.csv](aliexpress.csv) requires
 
 ### FPGA development board UART (v1.1)
 
-Remove the two resistors in the FPGA development board's onboard UART paths, `UART_RX` and `UART_TX`, to isolate that interface when using the motherboard's FT232RL module. Identify the resistors by signal on the actual module revision before removing them. The motherboard serial nets are `RDIN` and `TDOUT`.
+Remove the two resistors in the FPGA development board's onboard UART paths, `UART_RX` and `UART_TX`, as those are used for Z80 Address lines A0,A1. Identify the resistors by signal on the actual module revision before removing them. The motherboard serial nets are `RDIN` and `TDOUT`.
 
 ---
 
