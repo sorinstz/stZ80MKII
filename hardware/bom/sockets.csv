@@ -1,0 +1,7 @@
+Socket,Row spacing (in),Mouser part,Quantity per v1.1 board,Designators
+DIP-8,0.300,737-ICS-308-T,1,U10
+DIP-14,0.300,737-ICS-314-T,2,U8 U9
+DIP-20,0.300,737-ICS-320-T,5,U5 U14 U15 U16 U17
+DIP-32,0.600,737-ICS-632-T,2,U2 U3
+DIP-40,0.600,737-ICS-640-T,2,U1 U7
+PLCC-32,,737-PLCC-32-AT,1,U2 optional through-hole adapter only
