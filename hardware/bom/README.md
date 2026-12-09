@@ -26,7 +26,7 @@ For a socketed U2 build, source the `SST39SF040` in PLCC-32 as listed in the mai
 
 For the PLCC-32 Flash, choose one of these adapter options:
 
-- Buy the assembled Aries `32-653000-10` PLCC-32 to DIP-32 adapter (DigiKey `A721-ND`). It includes a PLCC socket.
+- Buy the assembled Aries `32-653000-10` PLCC-32 to DIP-32 adapter (DigiKey `A721-ND`) or similar. It includes a PLCC socket.
 - For a bare PCB fabricated by JLCPCB, one suggested design is the PLCC-32-to-DIP-32 adapter in [Adapter boards for PLCC sockets](https://github.com/lowvoltage/Adapter-PLCC-to-DIP). Dimitar Kovachev designed the KiCad schematic and PCB layout. Fit the Adam Tech `PLCC-32-AT` through-hole socket (Mouser `737-PLCC-32-AT`) and DIP-32 pins. Use an adapter layout that matches the exact through-hole socket footprint.
 
 Both options are listed in [sockets.csv](sockets.csv). Verify that the adapter preserves all SST39SF040 pin assignments, including `A18` on pin 1, before plugging it into U2.
