@@ -1,0 +1,10 @@
+ID	Name	Designator	Footprint	Quantity	Manufacturer Part	Manufacturer	Supplier	Supplier Part	Price	Link
+"10"	"USB-SERIAL-FTDI-FT232RL"	"U6"	"USB-SERIAL-FTDI-FT232RL"	"1"	""	""	"AliExpress"	""	""	"https://a.aliexpress.com/_Ey08IIW"
+"32"	"YM2149F"	"U7"	"DIP40"	"1"	"YM2149F"	"YAMAHA"	"AliExpress"	""	""	""
+"38"	"Z80"	"U1"	"DIP40"	"1"	"Z84C0010"	"ZiLOG"	"AliExpress"	""	""	""
+""	"Cyclone IV EP4CE10 FPGA development board + USB Blaster"	""	"DIP 2x48"	"1"	"EP4CE10"	""	"AliExpress"	""	""	"https://a.aliexpress.com/_EuCHx6a"
+""	"CompactFlash card"	""	""	"1"	""	""	"AliExpress"	""	""	"https://a.aliexpress.com/_EyN6c4E"
+""	"Mini-ITX case"	""	""	"1"	""	""	"AliExpress"	""	""	"https://a.aliexpress.com/_EHk6VPk"
+""	"Atari 2600-style joystick"	""	""	"1"	""	""	"AliExpress"	""	""	"https://a.aliexpress.com/_eukwcki"
+""	"DS3231SN I2C RTC module with AT24C32 EEPROM"	""	""	"1"	"DS3231SN"	""	"AliExpress"	""	""	"https://a.aliexpress.com/_EJkQJCq"
+""	"Bootable CompactFlash to 3.5-inch 40-pin IDE adapter (CF male to IDE female)"	""	""	"1"	""	""	"AliExpress"	""	""	"https://a.aliexpress.com/_EJxneY2"
