@@ -40,7 +40,7 @@ The diagram below provides a functional overview of the stZ80 MKII hardware arch
 
 ### v1.1 Motherboard Overview
 
-![stZ80 MKII v1.1 motherboard overview showing the CPU, memory, FPGA module, and connectors](assets/stZ80%20MKII%20Board%20Overview.png)
+![Monochrome top-view layout of the stZ80 MKII v1.1 motherboard with component and connector labels](assets/Monochrome%20Mainboard%20Layout%20Schematic.png)
 
 ### Cyclone IV FPGA Module Layout
 
