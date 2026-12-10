@@ -36,7 +36,7 @@ See [`hardware/`](hardware/) for available documentation and manufacturing files
 
 This overview shows how power, controls, storage, and external devices connect to the stZ80 MKII.
 
-<img src="assets/stZ80%20MKII%20System%20Diagram.png" alt="stZ80 MKII system block diagram showing power, controls, and peripheral connections" width="50%">
+<img src="assets/stZ80%20MKII%20System%20Block%20Diagram.png" alt="stZ80 MKII system block diagram showing power, controls, and peripheral connections" width="50%">
 
 The motherboard exposes the 50-pin CPC-style expansion bus on J4 and I²C signals on a separate header, J10.
 
