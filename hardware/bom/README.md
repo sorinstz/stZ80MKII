@@ -39,11 +39,11 @@ The 40-pin CF-to-IDE adapter listed in [aliexpress.csv](aliexpress.csv) requires
 - Alternatively, leave the key plug in place and bring motherboard `VCC` to the adapter's CF supply input using a separate wire. Use a common ground.
 - Before inserting a card, verify pin numbering, supply voltage and polarity, continuity from the selected supply point to CF VCC, and isolation from ground. If the adapter has a separate power input, use one supply path.
 
-### Cyclone 10 LP module option (v1.1)
+### Cyclone 10 LP module compatibility (v1.1)
 
-The v1.1 motherboard can accommodate the Cyclone 10 LP `10CL010` module variant. The module header contact labeled `IO30` is tied to ground on this variant. On the v1.1 motherboard, that contact mates with `H2.5` (`LDOE`), which drives the active-low output enable of `U5`, the SN74LVC245AN on the 3.3 V peripheral data bus. Grounding `LDOE` keeps U5 enabled continuously.
+Do not install the Cyclone 10 LP `10CL010` module as a drop-in replacement for the Cyclone IV `EP4CE10` module. On the compared `10CL010` module, the header contacts corresponding to Cyclone IV `IO30`, `IO64`, and `IO110` are tied to ground. On the v1.1 motherboard, those contacts carry `LDOE` (U5 output enable), `FD4` (Z80 data bit 4 through U14), and `FIOWR` (CompactFlash write strobe), respectively.
 
-To use this module, retarget and recompile the Quartus project for the fitted `10CL010` device. Use the module's pin mapping and omit an FPGA output assignment for `LDOE`, since the module grounds that contact. The project maintainer has not compiled a Cyclone 10 LP build.
+Using this module would require hardware changes for the grounded contacts, updated pin assignments, and a Quartus build targeting the `10CL010`.
 
 ### FPGA development board UART (v1.1)
 
