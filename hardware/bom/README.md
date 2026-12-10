@@ -39,6 +39,12 @@ The 40-pin CF-to-IDE adapter listed in [aliexpress.csv](aliexpress.csv) requires
 - Alternatively, leave the key plug in place and bring motherboard `VCC` to the adapter's CF supply input using a separate wire. Use a common ground.
 - Before inserting a card, verify pin numbering, supply voltage and polarity, continuity from the selected supply point to CF VCC, and isolation from ground. If the adapter has a separate power input, use one supply path.
 
+### Cyclone 10 LP module option (v1.1)
+
+The v1.1 motherboard can accommodate the Cyclone 10 LP `10CL010` module variant. The module header contact labeled `IO30` is tied to ground on this variant. On the v1.1 motherboard, that contact mates with `H2.5` (`LDOE`), which drives the active-low output enable of `U5`, the SN74LVC245AN on the 3.3 V peripheral data bus. Grounding `LDOE` keeps U5 enabled continuously.
+
+To use this module, retarget and recompile the Quartus project for the fitted `10CL010` device. Use the module's pin mapping and omit an FPGA output assignment for `LDOE`, since the module grounds that contact. The project maintainer has not compiled a Cyclone 10 LP build.
+
 ### FPGA development board UART (v1.1)
 
 On the FPGA development board, the onboard FTDI bridge is connected through two resistors to FPGA I/O also exposed on the module header. The stZ80 MKII uses those header pins for Z80 address lines `FA0` and `FA1`. Remove the two resistors in the module's `UART_RX` and `UART_TX` paths to disconnect the onboard FTDI bridge from these address lines. Identify the resistors by tracing the connections on the actual module revision before removing them. The motherboard FT232RL uses the separate `RDIN` and `TDOUT` nets.
