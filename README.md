@@ -36,7 +36,7 @@ See [`hardware/`](hardware/) for available documentation and manufacturing files
 
 The diagram below provides a functional overview of the stZ80 MKII hardware architecture, including the processor, FPGA, memory, peripherals, audio and power connections. It is a block diagram, not an electrical schematic.
 
-![stZ80 MKII system architecture](assets/stZ80MKII_system_architecture.svg)
+![Monochrome FPGA system architecture diagram](assets/Monochrome%20FPGA%20System%20Architecture%20Diagram.png)
 
 ### v1.1 Motherboard Overview
 
@@ -44,7 +44,7 @@ The diagram below provides a functional overview of the stZ80 MKII hardware arch
 
 ### Cyclone IV FPGA Module Layout
 
-![Cyclone IV FPGA module illustration showing the FPGA, connectors, buttons, and LEDs](assets/Cyclone%20IV%20FPGA%20Module%20Layout.png)
+![Monochrome layout of the Cyclone IV FPGA module and its components](assets/Monochrome%20FPGA%20Module%20Layout%20and%20Components.png)
 
 ## FPGA Project
 
