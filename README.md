@@ -51,9 +51,6 @@ The diagram below provides a functional overview of the stZ80 MKII hardware arch
 
 ![Monochrome top-view layout of the stZ80 MKII v1.1 motherboard with component and connector labels](assets/Monochrome%20Mainboard%20Layout%20Schematic.png)
 
-### Cyclone IV FPGA Module Layout
-
-![Monochrome layout of the Cyclone IV FPGA module and its components](assets/Monochrome%20FPGA%20Module%20Layout%20and%20Components.png)
 
 ## FPGA Project
 
