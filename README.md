@@ -36,7 +36,7 @@ See [`hardware/`](hardware/) for available documentation and manufacturing files
 
 This overview shows how power, controls, storage, and external devices connect to the stZ80 MKII.
 
-![stZ80 MKII system block diagram showing power, controls, and peripheral connections](assets/stZ80%20MKII%20System%20Block%20Diagram.png)
+<img src="assets/stZ80%20MKII%20System%20Diagram.png" alt="stZ80 MKII system block diagram showing power, controls, and peripheral connections" width="50%">
 
 The motherboard exposes the 50-pin CPC-style expansion bus on J4 and I²C signals on a separate header, J10.
 
@@ -49,6 +49,10 @@ The diagram below provides a functional overview of the stZ80 MKII hardware arch
 ### v1.1 Motherboard Overview
 
 ![Monochrome top-view layout of the stZ80 MKII v1.1 motherboard with component and connector labels](assets/Monochrome%20Mainboard%20Layout%20Schematic.png)
+
+### Cyclone IV FPGA Module Layout
+
+![Monochrome layout of the Cyclone IV FPGA module and its components](assets/Monochrome%20FPGA%20Module%20Layout%20and%20Components.png)
 
 ## FPGA Project
 
