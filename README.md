@@ -32,6 +32,14 @@ See [`hardware/`](hardware/) for available documentation and manufacturing files
 |:---:|:---:|
 | *Photo placeholder — replace with a top-side board image* | *Photo placeholder — replace with a bottom-side board image* |
 
+### System Connections
+
+This overview shows how power, controls, storage, and external devices connect to the stZ80 MKII.
+
+![stZ80 MKII system block diagram showing power, controls, and peripheral connections](assets/stZ80%20MKII%20System%20Block%20Diagram.png)
+
+The motherboard exposes the 50-pin CPC-style expansion bus on J4 and I²C signals on a separate header, J10.
+
 ### System Architecture
 
 The diagram below provides a functional overview of the stZ80 MKII hardware architecture, including the processor, FPGA, memory, peripherals, audio and power connections. It is a block diagram, not an electrical schematic.
