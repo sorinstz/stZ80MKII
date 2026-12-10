@@ -38,6 +38,14 @@ The diagram below provides a functional overview of the stZ80 MKII hardware arch
 
 ![stZ80 MKII system architecture](assets/stZ80MKII_system_architecture.svg)
 
+### v1.1 Motherboard Overview
+
+![stZ80 MKII v1.1 motherboard overview showing the CPU, memory, FPGA module, and connectors](assets/stZ80%20MKII%20Board%20Overview.png)
+
+### Cyclone IV FPGA Module Layout
+
+![Cyclone IV FPGA module illustration showing the FPGA, connectors, buttons, and LEDs](assets/Cyclone%20IV%20FPGA%20Module%20Layout.png)
+
 ## FPGA Project
 
 The FPGA implementation provides the programmable logic that supports the platform and its Amstrad CPC compatibility.
