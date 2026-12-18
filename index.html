@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>stZ80 MKII | Amstrad CPC-Compatible Retro Computer</title>
-    <meta name="description" content="Explore stZ80 MKII, an FPGA retro computer with a real Zilog Z80, designed for Amstrad CPC compatibility.">
+    <meta name="description" content="Explore stZ80 MKII with a real Z80, a 50-pin CPC expansion bus and optional SPI shadow SRAM for future CPC Plus support.">
     <meta name="author" content="Sorin Strizu">
     <link rel="canonical" href="https://sorinstz.github.io/stZ80MKii/">
     <link rel="alternate" hreflang="en" href="https://sorinstz.github.io/stZ80MKii/">
@@ -13,19 +13,19 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="stZ80 MKII">
     <meta property="og:title" content="stZ80 MKII | Amstrad CPC-Compatible Retro Computer">
-    <meta property="og:description" content="An FPGA-based retro-computing project built around a real Zilog Z80 and designed for Amstrad CPC compatibility.">
+    <meta property="og:description" content="Explore stZ80 MKII with a real Z80, a 50-pin CPC expansion bus and optional SPI shadow SRAM for future CPC Plus support.">
     <meta property="og:url" content="https://sorinstz.github.io/stZ80MKii/">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="stZ80 MKII | Amstrad CPC-Compatible Retro Computer">
-    <meta name="twitter:description" content="An FPGA-based retro-computing project built around a real Zilog Z80 and designed for Amstrad CPC compatibility.">
+    <meta name="twitter:description" content="Explore stZ80 MKII with a real Z80, a 50-pin CPC expansion bus and optional SPI shadow SRAM for future CPC Plus support.">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "stZ80 MKII",
             "url": "https://sorinstz.github.io/stZ80MKii/",
-            "description": "An FPGA-based retro-computing project built around a real Zilog Z80 and designed for Amstrad CPC compatibility.",
+            "description": "Explore stZ80 MKII with a real Z80, a 50-pin CPC expansion bus and optional SPI shadow SRAM for future CPC Plus support.",
             "inLanguage": "en"
         }
     </script>
@@ -226,9 +226,8 @@
                     <p class="eyebrow">Bringing real 8-bit hardware back.</p>
                     <h1>Amstrad CPC-compatible. <span>Real Z80 hardware.</span></h1>
                     <p class="lead">
-                        stZ80 MKII is an Amstrad CPC-compatible PC built for retro computing:
-                        a physical Z80 processor, FPGA-based support hardware, and modern connections
-                        for exploring the classic CPC experience.
+                        A real Z80 runs CPC software on the stZ80 MKII. The board brings the processor bus out to a
+                        <a href="#expansion">50-pin expansion header</a> and adds optional shadow memory for CPC Plus development.
                     </p>
                     <aside class="build-callout" aria-label="Build and cost information">
                         <strong>Build it yourself—no license fee, and a more affordable CPC option.</strong>
@@ -283,14 +282,17 @@
                     <p class="eyebrow">Under the hood</p>
                     <h2>A real Z80 at the heart of it all</h2>
                     <p class="lead">The FPGA provides memory mapping, CPC-style logic and peripherals while a physical Z80 executes the software.</p>
-                    <p class="note">The platform starts with Amstrad CPC compatibility. Other Z80 systems, such as the ZX Spectrum, and potentially other 8-bit architectures may be future targets; each requires its own FPGA logic and firmware.</p>
+                    <h3>Hardware ready for CPC Plus development</h3>
+                    <p>The optional 128 KiB SPI SRAM lets the FPGA keep a copy of selected Z80 memory writes. A future CPC Plus implementation could read sound DMA commands from this copy while the CPU uses main RAM.</p>
+                    <p class="note">The CPC Plus graphics and sound DMA logic still need implementation and testing.</p>
                 </div>
                 <ul class="feature-list">
                     <li><strong>Processor &amp; logic</strong> &mdash; Zilog Z80 and Intel Cyclone IV FPGA</li>
                     <li><strong>Memory</strong> &mdash; 512 KiB SRAM and 512 KiB parallel flash, with banked addressing</li>
+                    <li><strong>Shadow memory</strong> &mdash; optional 128 KiB SPI SRAM (23LC1024) on U11</li>
                     <li><strong>Display &amp; sound</strong> &mdash; VGA output with scanline effects and YM2149F sound generator</li>
                     <li><strong>Storage &amp; input</strong> &mdash; CompactFlash, PS/2 keyboard and joystick</li>
-                    <li><strong>Connectivity</strong> &mdash; USB serial, I2C, RTC and CPC-style expansion connector</li>
+                    <li><strong>Connectivity</strong> &mdash; USB serial, I²C, RTC and the 50-pin CPC expansion bus</li>
                     <li><strong>Case compatibility</strong> &mdash; fits inside a standard Mini-ITX case</li>
                 </ul>
             </div>
@@ -303,7 +305,7 @@
                 <p class="section-intro">
                     Inspired by the Amstrad CPC 464 and CPC 6128, stZ80 MKII combines a
                     real Z80 CPU with FPGA logic that recreates key parts of the CPC hardware.
-                    It is a hardware-oriented retro computer, not simply a software emulator.
+                    The ZX Spectrum is another possible target for a future FPGA configuration.
                 </p>
                 <div class="cards">
                     <article class="card">
@@ -356,29 +358,31 @@
         </section>
 
         <section id="expansion">
-            <div class="wrap split">
-                <figure>
-                    <div class="placeholder">
-                        <span class="placeholder-label">Image placeholder</span>
-                        <strong>Expansion and connections</strong>
-                        <span>Suggested: a close-up of the 50-pin expansion header, or a tested expansion connected to the board.</span>
+            <div class="wrap">
+                <p class="eyebrow">Expansion bus · J4</p>
+                <h2>Original CPC peripherals and community expansions</h2>
+                <p class="section-intro">J4 brings the Z80 address, data and control lines to a 50-pin header designed for compatibility with the CPC expansion bus. A ribbon cable and matching adapter can connect the board to a CPC backplane.</p>
+                <div class="split">
+                    <div>
+                        <figure>
+                            <img class="hero-image" src="assets/cpc_backplane.jpg" loading="lazy" alt="Unpopulated CPC backplane PCB with four expansion slots">
+                            <figcaption>A four-slot CPC backplane distributes the bus to several cards.</figcaption>
+                        </figure>
+                        <p class="note">RAMDIS and ROMDIS let a card take over a memory region. J4 also carries /RAMRD, interrupts and bus arbitration signals. A separate I²C header at J10 is available for other peripherals.</p>
                     </div>
-                    <figcaption>Show the expansion connector and any hardware tested with the project.</figcaption>
-                </figure>
-                <div>
-                    <p class="eyebrow">Room to experiment</p>
-                    <h2>Expand your retro computer</h2>
-                    <p class="lead">
-                        stZ80 MKII includes a 50-pin CPC-style expansion connector that exposes
-                        the Z80 bus and control signals for hardware experimentation.
-                    </p>
-                    <p>
-                        Develop an interface, explore an expansion design, or connect other
-                        compatible I2C devices through the available I2C bus. The programmable
-                        FPGA also leaves room for new interfaces and functionality.
-                    </p>
-                    <p class="note">The connector is CPC-style, not a guarantee of compatibility with original CPC expansions. Check the pinout, electrical requirements and FPGA support for each device before connecting it; specific backplanes and peripherals still need validation.</p>
+                    <div>
+                        <h3>Potentially compatible devices</h3>
+                        <p>These are candidates for testing. Compatibility with each device remains unverified.</p>
+                        <ul class="feature-list">
+                            <li><strong>Backplanes</strong> &mdash; Mother X4 (MX4) and Revaldinho backplanes</li>
+                            <li><strong>RAM and ROM</strong> &mdash; DK’tronics CPC6128 RAM expansions, Revaldinho 512 KiB and 1 MiB cards, SixROM and X-MEM</li>
+                            <li><strong>Storage and interfaces</strong> &mdash; X-MASS, M4 Board, Albireo, SYMBiFACE II and III</li>
+                            <li><strong>Floppy drives</strong> &mdash; Amstrad DDI-1 or a µPD765-based CPC controller with a physical drive or Gotek emulator</li>
+                            <li><strong>Sound and speech</strong> &mdash; Amdrum and LambdaSpeak</li>
+                        </ul>
+                    </div>
                 </div>
+                <p class="note">Before powering up, verify cable orientation, pinout, voltage levels and available current. Some cards need FPGA changes to avoid bus conflicts, especially external floppy controllers and SYMBiFACE II. J4 does not carry CURSOR or LPEN.</p>
             </div>
         </section>
 
