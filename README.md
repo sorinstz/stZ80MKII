@@ -1,20 +1,20 @@
 # stZ80 MKII
 
-**A real Z80, Amstrad CPC compatibility, and room for the ZX Spectrum and beyond.**
+**A physical Z80 and a programmable chipset on a Mini-ITX motherboard.**
 
-stZ80 MKII is an FPGA-based retrocomputing platform built around a real Zilog Z80 CPU.
+The Zilog Z80 executes software directly from parallel flash and SRAM. An Intel Cyclone IV FPGA controls the CPU clock, maps memory, generates video and handles peripheral I/O. Changing the FPGA configuration lets developers explore different systems on the same board.
 
-Its primary goal is to recreate the hardware environment required for Amstrad CPC compatibility, combining original processor hardware with FPGA-based logic and peripherals.
-
-Rather than being a complete software emulation, stZ80 MKII takes a hardware-oriented approach: a real Z80 CPU, dedicated memory and I/O interfaces, and an FPGA providing the supporting hardware architecture.
+The Amstrad CPC 464 and 6128 are the first targets. The board includes hardware for CPC Plus development and exposes the Z80 bus to original and community-built CPC peripherals. A ZX Spectrum configuration is another possible direction.
 
 ## The Platform
 
-The platform is designed around three main principles:
-
-- **Real hardware:** A physical Z80 processor at the heart of the system.
-- **Amstrad CPC compatibility:** The primary target, recreating the essential hardware environment of the original machine.
-- **Expandability:** An FPGA-based architecture that leaves room for additional hardware capabilities, including ZX Spectrum compatibility and future extensions.
+| Resource | What developers can use |
+|---|---|
+| CPU and memory | Physical Z80, 512 KiB SRAM and 512 KiB parallel flash mapped in 16 KiB pages |
+| Optional shadow memory | 128 KiB SPI SRAM accessible to the FPGA |
+| Video and audio | RGB332 VGA output, YM2149F sound generator and LM386 speaker amplifier |
+| Storage and input | CompactFlash, PS/2 keyboard and joystick |
+| Expansion | 50-pin CPC expansion bus on J4, I²C on J10 and USB serial via FT232RL |
 
 ## Hardware
 
@@ -26,11 +26,15 @@ The hardware design is proprietary and fixed: the release files may not be used 
 
 See [`hardware/`](hardware/) for available documentation and manufacturing files.
 
-### Board Photos
+### System Architecture
 
-| Board top side | Board bottom side |
-|:---:|:---:|
-| *Photo placeholder — replace with a top-side board image* | *Photo placeholder — replace with a bottom-side board image* |
+![Z80, parallel memory and J4 on the 5 V bus, with the Cyclone IV, CompactFlash and optional SPI SRAM on the 3.3 V side](assets/Monochrome%20FPGA%20System%20Architecture%20Diagram.png)
+
+### Optional SPI shadow SRAM
+
+The FPGA can observe Z80 writes, but it cannot independently address the main SRAM. The optional 23LC1024 at U11 gives it 128 KiB of separate storage. FPGA logic can mirror selected writes there and read them back later without taking the Z80 bus. The FPGA must maintain that copy and alternate SPI transfers with CompactFlash access because the two interfaces share signals.
+
+**The hardware is ready for CPC Plus development.** One planned use of shadow SRAM is to fetch sound DMA commands for the YM2149F. Shadowing, DMA timing and CPC Plus graphics still require FPGA implementation and validation. See the [BOM](hardware/bom/) for builds with and without SPI SRAM.
 
 ### System Connections
 
@@ -39,17 +43,27 @@ This overview shows how power, controls, storage, and external devices connect t
   <img src="assets/stZ80%20MKII%20System%20Block%20Diagram.png" alt="stZ80 MKII system block diagram showing power, controls, and peripheral connections" width="50%">
 </p>
 
-The motherboard exposes the 50-pin CPC-style expansion bus on J4 and I²C signals on a separate header, J10.
+### J4 expansion bus
 
-### System Architecture
+J4 exposes the 5 V Z80 address, data and control buses on a 2 × 25 header designed for compatibility with the CPC expansion interface. RAMDIS and ROMDIS let external memory replace internal memory for selected accesses. The FPGA can monitor RAMDIS and the Z80 bus acknowledgement. J4 also provides /RAMRD, interrupt and reset signals.
 
-The diagram below provides a functional overview of the stZ80 MKII hardware architecture, including the processor, FPGA, memory, peripherals, audio and power connections. It is a block diagram, not an electrical schematic.
+Use a correctly wired ribbon cable and an adapter or backplane that matches the peripheral. Check pin orientation, logic levels and current requirements before applying power. J4 omits CURSOR and LPEN. FPGA logic must release the data bus when an external device responds.
 
-![Monochrome FPGA system architecture diagram](assets/Monochrome%20FPGA%20System%20Architecture%20Diagram.png)
+**Candidates for hardware testing** include the following original and community designs. Individual compatibility is unverified.
 
-### v1.1 Motherboard Overview
+| Function | Examples |
+|---|---|
+| Backplanes | Mother X4 (MX4), Revaldinho backplanes |
+| Memory | DK’tronics CPC6128 RAM expansions, Revaldinho 512 KiB and 1 MiB cards, SixROM, X-MEM |
+| Storage and I/O | X-MASS, M4 Board, Albireo, SYMBiFACE II and III |
+| Floppy interface | Amstrad DDI-1 or a µPD765-based CPC controller with a physical drive or Gotek emulator |
+| Sound and speech | Amdrum, LambdaSpeak |
 
-![Monochrome top-view layout of the stZ80 MKII v1.1 motherboard with component and connector labels](assets/Monochrome%20Mainboard%20Layout%20Schematic.png)
+External floppy controllers and SYMBiFACE II need particular attention to overlapping I/O ports. An FPGA configuration for those cards must disable conflicting onboard responses.
+
+### Motherboard reference
+
+Use the [electrical schematic](hardware/documentation/schematics/Schematic_stZ80mkII.pdf) and [assembly notes](hardware/bom/README.md) when building the board. See the [illustrated motherboard overview](assets/Monochrome%20Mainboard%20Layout%20Schematic.png) for component locations.
 
 
 ## FPGA Project
@@ -60,7 +74,7 @@ The FPGA project will be published separately within this repository.
 
 Once released, the FPGA source will be open for inspection, modification and community contributions, provided that implementations remain compatible with the stZ80 MKII hardware platform and comply with the FPGA project's license.
 
-See [`fpga/`](fpga/) for project information.
+See the [project roadmap](roadmap.md) for planned work.
 
 ## Project Structure
 
@@ -70,9 +84,7 @@ See [`fpga/`](fpga/) for project information.
 
 ## Project Status
 
-The hardware platform is the current focus of development.
-
-The FPGA implementation and Amstrad CPC compatibility work will be progressively published as the project develops.
+CPC BASIC, video, sound, keyboard input and several games have been reported working. Testing continues on the hardware, expansion devices and timing-sensitive software. The FPGA implementation will be published separately.
 
 ## Community Contributions
 
